@@ -20,7 +20,9 @@
 - [ ] 員工主檔、職位、區域、入職日期、技能／證書與啟用狀態。
 - [ ] 出勤記錄與異常打卡狀態。
 - [ ] 假期申請、審批狀態與假期安排。
-- [ ] Payroll record 保存，完整薪資計算是否納入待確認範圍。
+- [ ] Payroll record 保存，並依薪資週期、基本薪資、加班、假期、津貼、扣款、人工調整、審批、鎖定與重算規則產生可追溯明細。
+- [ ] 以 immutable attendance events、attendance sessions、leave requests、payroll periods、payroll records/items、audit logs 實作薪資與出勤資料主線。
+- [ ] 以 domain tests 覆蓋跨日班、遲到／早退、漏打卡、假日、加班、重算與鎖定後禁止修改。
 - [ ] 新員工入職 checklist 與文件狀態。
 
 ## 4. Purchase System
@@ -33,7 +35,9 @@
 ## 5. Operation 與 On-site
 
 - [ ] 日工作、週工作、月工作與深度清潔排程。
-- [ ] 工作類型定義與即時工作 chat／留言串；真正即時推送另列為待確認。
+- [ ] 工作類型定義與即時工作 chat／留言串；MVP 支援附件、@人員、未讀、任務草稿、人工確認、指派與狀態事件。
+- [ ] Chatbot 使用 allowlist tools、server policy、confirmation token、idempotency 與 audit log；高風險薪資／出勤／合約操作不可由 bot 直接執行。
+- [ ] 需要多人即時同步時以 SSE／event outbox 實作，事件包含 eventId、version、actor、entityId，client 可去重與離線重試。
 - [ ] 前線打卡、可選 GPS、工作照片報告與前／中／後／問題分類。
 - [ ] 站點檢查報告、文件上傳與 QC checklist。
 - [ ] 大型檔案的 storage metadata、權限、軟刪除與關聯工作／站點。
@@ -56,3 +60,5 @@
 - [ ] 驗證 `/manus-routes.json` 包含所有實際 route。
 - [ ] 以 managed Preview 檢查桌面、平板與手機主要頁面。
 - [ ] 只有在使用者要求公開發佈時才進行 publish；完成變更先建立 checkpoint。
+- [ ] 支援 `?role=staff|foreman|district_manager|operations_manager|office_admin|boss|hr_safety_quality` 逐一展示七級角色介面；正式權限不以 query parameter 作為來源。
+- [ ] 保存可重複使用技能 `/home/ubuntu/skills/cleanops-standalone/SKILL.md`，並通過 `quick_validate.py`。

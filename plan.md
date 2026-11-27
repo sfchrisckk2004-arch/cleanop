@@ -63,6 +63,9 @@ CleanOps 是一套不依賴 Odoo、可在瀏覽器與行動裝置使用的 stand
 - Operation：日／週／月工作、深度清潔排程、即時工作 chat、工作類型與回覆模板。
 - On-site：前線打卡、GPS 選配、照片報告、檔案上傳、QC checklist。
 - Client：客戶、站點、服務範圍與服務要求。
+- Payroll / Attendance 詳細規格：薪資週期、加班、假期、異常、審批、鎖定、重算與 audit log；先以完整 payroll record 設計，再逐步實作計算器。
+- Chatbot 任務指派 MVP：工作留言串、附件、人工確認的任務草稿、指派、未讀通知；後續以 SSE／event outbox 支援即時推送。
+- 角色展示：以 `?role=` 預覽七級介面，但正式 authorization 必須由 server session 與 scope policy 執行。
 
 ## 第三階段
 
@@ -81,6 +84,8 @@ CleanOps 是一套不依賴 Odoo、可在瀏覽器與行動裝置使用的 stand
 - Routing：wouter；保留 `/404`，新增 `/`, `/operations`, `/hr`, `/purchase`, `/safety`, `/clients`, `/tendering`, `/settings`。
 - Auth：沿用 starter 的 Manus OAuth 與 `webdev_app_session`，權限判斷在 server protected procedures 執行，不在前端假設權限。
 - Testing：TypeScript check、Vitest，先測核心 selectors / permission matrix / domain validators；再接資料庫整合測試。
+- Realtime：MVP 採工作留言串；需要多人即時同步時採 SSE + event outbox，只有 presence／typing 等雙向需求才加入 WebSocket。
+- Reusable workflow：`/home/ubuntu/skills/cleanops-standalone/SKILL.md` 保存 CleanOps standalone 的規格、schema、權限與交付流程。
 
 ## 設計方向
 

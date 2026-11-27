@@ -225,7 +225,9 @@ export default function Home() {
   const [location, navigate] = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [roleOpen, setRoleOpen] = useState(false);
-  const [activeRole, setActiveRole] = useState(roleOptions[0]);
+  const requestedRole = new URLSearchParams(window.location.search).get("role");
+  const initialRole = roleOptions.find(role => role.id === requestedRole) ?? roleOptions[0];
+  const [activeRole, setActiveRole] = useState(initialRole);
   const auth = trpc.auth.me.useQuery();
   const logout = trpc.auth.logout.useMutation({ onSuccess: () => { toast.success("已登出 CleanOps"); window.location.reload(); } });
   const userName = auth.data?.name || "CleanOps 使用者";
