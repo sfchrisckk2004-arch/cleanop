@@ -4,6 +4,8 @@ Workflow：`.github/workflows/ci-cd.yml`
 
 相依性更新設定：`.github/dependabot.yml`
 
+Webdev managed deployment：`docs/webdev-managed-deployment.md`
+
 ## CI
 
 CI 會在 Pull Request 指向 `main`、push 到 `main`，以及手動執行 workflow 時執行：
@@ -54,3 +56,4 @@ production deploy 不會因普通 push 自動執行。要部署時，從 GitHub 
 - Managed Webdev canonical repository 目前不保證 GitHub Actions 可由平台代執行；此檔案已提交至 GitHub，是否執行取決於 repository 的 Actions policy 與帳戶權限。
 - Webdev 的 publish／checkpoint 流程與 GitHub Actions container deploy 是兩條獨立流程；不要把 production credentials 放入 GitHub repository。
 - 本次本地 baseline：`pnpm audit --prod --audit-level=high` 沒有 high／critical，但回報 2 個 moderate production advisories；完整 `pnpm audit` 另發現 dev tooling（Vitest／tinypool／tar）存在 critical advisories，已交由 Dependabot 與 dependency review 追蹤，不應忽略或以 audit allowlist 靜默掩蓋。
+- CleanOps 已配置 Webdev Dockerfile／port 3000／`/api/health`，但 Auto Publish 目前仍是關閉狀態；只能由使用者在 Webdev publishing settings 手動開啟，不能透過 API 代開。
