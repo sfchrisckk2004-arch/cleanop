@@ -2,6 +2,8 @@
 
 Workflow：`.github/workflows/ci-cd.yml`
 
+相依性更新設定：`.github/dependabot.yml`
+
 ## CI
 
 CI 會在 Pull Request 指向 `main`、push 到 `main`，以及手動執行 workflow 時執行：
@@ -11,6 +13,22 @@ CI 會在 Pull Request 指向 `main`、push 到 `main`，以及手動執行 work
 3. `pnpm check`
 4. `pnpm test -- --run`
 5. `pnpm build`
+
+此外，quality job 會執行 `pnpm audit --prod --audit-level=high`；production dependency 出現 high 或 critical 漏洞時會阻止 CI 通過。
+
+## 安全掃描
+
+### Dependabot
+
+Dependabot 每週一香港時間 06:00 檢查 npm／pnpm 相依性，將 production dependencies 與 development tooling 分組建立更新 PR，並標記 `dependencies` 與 `security`。
+
+### Dependency Review
+
+Pull Request 會執行 `actions/dependency-review-action`。新增或更新的 dependency 出現 high 或 critical advisories 時，PR check 會失敗；這個 job 不使用 production secrets。
+
+### CodeQL
+
+Pull Request、`main` push 與手動 workflow 都會執行 JavaScript／TypeScript CodeQL 分析，結果上傳至 GitHub Code Scanning。Repository 需要啟用 Code Security／Advanced Security 相關功能；若帳戶方案未提供，需在 GitHub Settings 啟用後才會產生完整分析結果。
 
 ## Container CD
 
@@ -35,3 +53,4 @@ production deploy 不會因普通 push 自動執行。要部署時，從 GitHub 
 - Workflow 不讀取 `.env`、資料庫密碼或 OAuth secret。
 - Managed Webdev canonical repository 目前不保證 GitHub Actions 可由平台代執行；此檔案已提交至 GitHub，是否執行取決於 repository 的 Actions policy 與帳戶權限。
 - Webdev 的 publish／checkpoint 流程與 GitHub Actions container deploy 是兩條獨立流程；不要把 production credentials 放入 GitHub repository。
+- 本次本地 baseline：`pnpm audit --prod --audit-level=high` 沒有 high／critical，但回報 2 個 moderate production advisories；完整 `pnpm audit` 另發現 dev tooling（Vitest／tinypool／tar）存在 critical advisories，已交由 Dependabot 與 dependency review 追蹤，不應忽略或以 audit allowlist 靜默掩蓋。
